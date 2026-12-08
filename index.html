@@ -1,36 +1,65 @@
 <html>
 <head>
-<title>Meri Games Website</title>
+<title>Car Game</title>
 </head>
-<body style="text-align:center; font-family:Arial; background:black; color:white;">
+<body style="text-align:center; font-family:Arial; background:#111; color:white;">
 
-<h1 style="color:yellow;">🎮 MERI GAMES WEBSITE 🎮</h1>
-<p>Number Guessing Game Khelo!</p>
+<h1 style="color:yellow;">🚗 CAR GAME 🚗</h1>
+<p>Car ko Bachao! Left - Right Dabao!</p>
 
-<h2 style="color:lightgreen;">Maine 1 se 10 tak ek number socha hai</h2>
-<p>Andaza Lagao, Konsa Hai?</p>
+<h2>Score: <span id="score" style="color:lime;">0</span></h2>
 
-<input id="num" type="number" placeholder="1 se 10 tak likho" style="padding:10px; font-size:18px;">
+<div style="width:300px; height:400px; background:#333; margin:auto; position:relative; overflow:hidden; border:3px solid yellow;">
+  <div id="mycar" style="position:absolute; bottom:10px; left:125px; font-size:45px;">🚗</div>
+  <div id="enemy" style="position:absolute; top:-60px; left:50px; font-size:45px;">🚙</div>
+</div>
+
+<br>
+<button onclick="left()" style="padding:15px 30px; background:yellow; font-size:20px;">⬅️ LEFT</button>
+<button onclick="right()" style="padding:15px 30px; background:yellow; font-size:20px;">RIGHT ➡️</button>
 <br><br>
-<button onclick="check()" style="padding:12px 25px; background:yellow; font-size:18px;">CHECK KARO</button>
-<br><br>
-<h2 id="result" style="color:cyan;"></h2>
+<button onclick="start()" style="padding:12px 25px; background:lime; font-size:18px;">GAME START</button>
+<h2 id="msg" style="color:cyan;"></h2>
 
 <script>
-var secret = 7;
-function check(){
-  var guess = document.getElementById("num").value;
-  if(guess == secret){
-    document.getElementById("result").innerHTML = "🎉 JEET GAYE! Tumne Sahi Andaza Lagaya!";
-  } else if(guess < secret){
-    document.getElementById("result").innerHTML = "Thora Bara Socho!";
-  } else {
-    document.getElementById("result").innerHTML = "Thora Chota Socho!";
-  }
+var myX=125;
+var enY=-60;
+var enX=50;
+var s=0;
+var playing=false;
+var game;
+
+function left(){
+  if(myX>10) myX-=40;
+  document.getElementById("mycar").style.left=myX+"px";
+}
+function right(){
+  if(myX<240) myX+=40;
+  document.getElementById("mycar").style.left=myX+"px";
+}
+function start(){
+  s=0; playing=true;
+  document.getElementById("msg").innerHTML="Bach Ke Chalo!";
+  enY=-60;
+  clearInterval(game);
+  game=setInterval(function(){
+    enY+=8;
+    if(enY>400){
+      enY=-60;
+      enX=Math.floor(Math.random()*240);
+      document.getElementById("enemy").style.left=enX+"px";
+      s++;
+      document.getElementById("score").innerHTML=s;
+    }
+    document.getElementById("enemy").style.top=enY+"px";
+    if(enY>320 && enY<380 && Math.abs(enX-myX)<40){
+      clearInterval(game);
+      playing=false;
+      document.getElementById("msg").innerHTML="💥 TAKKAR HO GAYI! Score: "+s;
+    }
+  },50);
 }
 </script>
-
-<p>Roz Nayi Game Ke Liye Website Save Kar Lo!</p>
 
 </body>
 </html>
