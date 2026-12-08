@@ -1,152 +1,66 @@
 <html>
-<head><title>Meri 10 Games</title></head>
-<body style="text-align:center; font-family:Arial; background:black; color:white;">
+<head><title>Meri Art & Design Website</title></head>
+<body style="text-align:center; font-family:Arial; background:#111; color:white; margin:0;">
 
-<h1 style="color:yellow;">🎮 MERI 10 GAMES 🎮</h1>
-<p style="color:cyan;">Koi Bhi Game Chuno aur Khelo!</p>
+<h1 style="color:yellow; padding:20px;">🎨 MERI ART & DESIGN 🎨</h1>
+<p style="color:cyan;">Meri 8 Best Art Designs</p>
 
-<button onclick="show('g1')" style="padding:12px; margin:5px; background:yellow; font-size:16px;">1. Number Game</button>
-<button onclick="show('g2')" style="padding:12px; margin:5px; background:lime; font-size:16px;">2. Ball Tap Game</button>
-<button onclick="show('g3')" style="padding:12px; margin:5px; background:orange; font-size:16px;">3. Car Game</button>
-<button onclick="show('g4')" style="padding:12px; margin:5px; background:pink; font-size:16px;">4. Coin Toss</button>
-<button onclick="show('g5')" style="padding:12px; margin:5px; background:cyan; font-size:16px;">5. Rock Paper Scissors</button>
-<button onclick="show('g6')" style="padding:12px; margin:5px; background:red; font-size:16px;">6. Dice Game</button>
-<button onclick="show('g7')" style="padding:12px; margin:5px; background:purple; color:white; font-size:16px;">7. Guess Animal</button>
-<button onclick="show('g8')" style="padding:12px; margin:5px; background:white; font-size:16px;">8. Math Quiz</button>
-<button onclick="show('g9')" style="padding:12px; margin:5px; background:lightgreen; font-size:16px;">9. Lucky Number</button>
-<button onclick="show('g10')" style="padding:12px; margin:5px; background:gold; font-size:16px;">10. Click Speed Test</button>
+<div style="display:flex; flex-wrap:wrap; justify-content:center;">
 
-<hr>
-
-<!-- GAME 1 -->
-<div id="g1" style="display:none;">
-<h2>1. Number Guessing - 1 se 10</h2>
-<input id="n1" type="number" placeholder="Number likho" style="padding:10px;">
-<button onclick="checkNum()" style="padding:10px; background:yellow;">CHECK</button>
-<h3 id="r1"></h3>
+<div style="width:160px; background:white; color:black; margin:10px; border-radius:15px; padding:10px;">
+<div style="font-size:60px;">🐉</div>
+<h3>Art 1 - Dragon</h3>
+<p>Red Dragon Art</p>
 </div>
 
-<!-- GAME 2 -->
-<div id="g2" style="display:none;">
-<h2>2. Ball Tap - Ball ko Tap Karo</h2>
-<h3>Score: <span id="s2">0</span></h3>
-<button onclick="tapBall()" style="width:80px; height:80px; border-radius:50%; background:red; font-size:35px;">🎈</button>
+<div style="width:160px; background:white; color:black; margin:10px; border-radius:15px; padding:10px;">
+<div style="font-size:60px;">🤖</div>
+<h3>Art 2 - Robot</h3>
+<p>Cyber Hand Art</p>
 </div>
 
-<!-- GAME 3 -->
-<div id="g3" style="display:none;">
-<h2>3. Car Game - Left Right</h2>
-<h3>Car: <span id="carpos">⬅️ 🚗 ➡️</span></h3>
-<button onclick="moveCar('left')" style="padding:12px;">⬅️</button>
-<button onclick="moveCar('right')" style="padding:12px;">➡️</button>
-<h3 id="r3">Car beech me hai</h3>
+<div style="width:160px; background:white; color:black; margin:10px; border-radius:15px; padding:10px;">
+<div style="font-size:60px;">🏔️</div>
+<h3>Art 3 - Mountain</h3>
+<p>Nature Art</p>
 </div>
 
-<!-- GAME 4 -->
-<div id="g4" style="display:none;">
-<h2>4. Coin Toss - Head ya Tail?</h2>
-<button onclick="toss()" style="padding:12px; background:gold;">TOSS KARO</button>
-<h3 id="r4"></h3>
+<div style="width:160px; background:white; color:black; margin:10px; border-radius:15px; padding:10px;">
+<div style="font-size:60px;">🦁</div>
+<h3>Art 4 - Lion</h3>
+<p>King Lion Art</p>
 </div>
 
-<!-- GAME 5 -->
-<div id="g5" style="display:none;">
-<h2>5. Rock Paper Scissors</h2>
-<button onclick="rps('Rock')" style="padding:10px;">🪨 Rock</button>
-<button onclick="rps('Paper')" style="padding:10px;">📄 Paper</button>
-<button onclick="rps('Scissors')" style="padding:10px;">✂️ Scissors</button>
-<h3 id="r5"></h3>
+<div style="width:160px; background:white; color:black; margin:10px; border-radius:15px; padding:10px;">
+<div style="font-size:60px;">✍️</div>
+<h3>Art 5 - Graffiti</h3>
+<p>Street Art</p>
 </div>
 
-<!-- GAME 6 -->
-<div id="g6" style="display:none;">
-<h2>6. Dice Game</h2>
-<button onclick="dice()" style="padding:12px; background:orange;">DICE GHUMAO</button>
-<h3 id="r6" style="font-size:40px;"></h3>
+<div style="width:160px; background:white; color:black; margin:10px; border-radius:15px; padding:10px;">
+<div style="font-size:60px;">👨‍🚀</div>
+<h3>Art 6 - Space</h3>
+<p>Astronaut Art</p>
 </div>
 
-<!-- GAME 7 -->
-<div id="g7" style="display:none;">
-<h2>7. Guess Animal - Main Kaun Hoon?</h2>
-<p>Mai Raat ko Bolta Hoon, Miaow Miaow?</p>
-<button onclick="animal('Billi')" style="padding:10px;">Billi</button>
-<button onclick="animal('Kutta')" style="padding:10px;">Kutta</button>
-<h3 id="r7"></h3>
+<div style="width:160px; background:white; color:black; margin:10px; border-radius:15px; padding:10px;">
+<div style="font-size:60px;">🦅</div>
+<h3>Art 7 - Eagle</h3>
+<p>Eagle Art</p>
 </div>
 
-<!-- GAME 8 -->
-<div id="g8" style="display:none;">
-<h2>8. Math Quiz - 5 + 5 = ?</h2>
-<button onclick="mathq(10)" style="padding:10px;">10</button>
-<button onclick="mathq(11)" style="padding:10px;">11</button>
-<button onclick="mathq(9)" style="padding:10px;">9</button>
-<h3 id="r8"></h3>
+<div style="width:160px; background:white; color:black; margin:10px; border-radius:15px; padding:10px;">
+<div style="font-size:60px;">🐺</div>
+<h3>Art 8 - Wolf</h3>
+<p>Wolf & Moon Art</p>
 </div>
 
-<!-- GAME 9 -->
-<div id="g9" style="display:none;">
-<h2>9. Lucky Number</h2>
-<button onclick="lucky()" style="padding:12px; background:gold;">APNA LUCKY NUMBER DEKHO</button>
-<h3 id="r9" style="font-size:35px;"></h3>
 </div>
 
-<!-- GAME 10 -->
-<div id="g10" style="display:none;">
-<h2>10. Click Speed Test</h2>
-<h3>Clicks: <span id="s10">0</span></h3>
-<button onclick="clickSpeed()" style="padding:20px 40px; background:lime; font-size:20px;">JALDI CLICK KARO!</button>
-</div>
-
-<script>
-function show(id){
-  var all=['g1','g2','g3','g4','g5','g6','g7','g8','g9','g10'];
-  for(var i=0;i<all.length;i++){ document.getElementById(all[i]).style.display='none'; }
-  document.getElementById(id).style.display='block';
-}
-function checkNum(){
-  var v=document.getElementById("n1").value;
-  if(v==7) document.getElementById("r1").innerHTML="🎉 JEET GAYE! 7 hi tha!";
-  else if(v<7) document.getElementById("r1").innerHTML="Thora Bara Socho!";
-  else document.getElementById("r1").innerHTML="Thora Chota Socho!";
-}
-var sc2=0;
-function tapBall(){ sc2++; document.getElementById("s2").innerHTML=sc2; }
-var cp=1;
-function moveCar(d){
-  if(d=='left' && cp>0) cp--;
-  if(d=='right' && cp<2) cp++;
-  var p=["⬅️ 🚗","🚗","🚗 ➡️"];
-  document.getElementById("carpos").innerHTML=p[cp];
-  document.getElementById("r3").innerHTML="Car chal rahi hai!";
-}
-function toss(){
-  var t=Math.random()<0.5?"HEAD 🪙":"TAIL 🪙";
-  document.getElementById("r4").innerHTML="Aaya: "+t;
-}
-function rps(user){
-  var arr=['Rock','Paper','Scissors'];
-  var comp=arr[Math.floor(Math.random()*3)];
-  document.getElementById("r5").innerHTML="Tum: "+user+" | Computer: "+comp;
-}
-function dice(){
-  var d=Math.floor(Math.random()*6)+1;
-  document.getElementById("r6").innerHTML="🎲 "+d;
-}
-function animal(a){
-  if(a=='Billi') document.getElementById("r7").innerHTML="🎉 Sahi! Billi hi thi!";
-  else document.getElementById("r7").innerHTML="Galat! Dobara Socho!";
-}
-function mathq(a){
-  if(a==10) document.getElementById("r8").innerHTML="🎉 Bilkul Sahi!";
-  else document.getElementById("r8").innerHTML="Galat! Dobara Koshish Karo!";
-}
-function lucky(){
-  var l=Math.floor(Math.random()*100)+1;
-  document.getElementById("r9").innerHTML="Tumhara Lucky Number: "+l+" 🍀";
-}
-var sc10=0;
-function clickSpeed(){ sc10++; document.getElementById("s10").innerHTML=sc10; }
-</script>
+<h2 style="color:yellow; margin-top:20px;">Apna Design Banwana Hai?</h2>
+<p>Order Ke Liye Rabta Karo!</p>
+<p style="color:cyan; font-size:20px;">🎨 Nakmatullah Art 🎨</p>
 
 </body>
 </html>
+
