@@ -1,4 +1,4 @@
-<html>
+</body><html>
 <head><title>Meri Art & Design Website</title></head>
 <body style="text-align:center; font-family:Arial; background:#111; color:white; margin:0;">
 
@@ -60,7 +60,15 @@
 <h2 style="color:yellow; margin-top:20px;">Apna Design Banwana Hai?</h2>
 <p>Order Ke Liye Rabta Karo!</p>
 <p style="color:cyan; font-size:20px;">🎨 Nakmatullah Art 🎨</p>
-
 </body>
 </html>
 
+<h2 id="msg" style="color:yellow;"></h2>
+<script>
+function order(name){
+  document.getElementById("msg").innerHTML = "Tumne " + name + " Wala Order Kar Diya!";
+  alert("Shukriya! Tumne " + name + " Wala Order Kar Diya!");
+}
+</script>
+<p>King Lion Art</p>
+<button onclick="order('Lion')" style="background:lime; padding:10px;">ORDER KARO</button>
