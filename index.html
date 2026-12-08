@@ -2,29 +2,35 @@
 <head>
 <title>Meri Games Website</title>
 </head>
-<body style="text-align:center; font-family: Arial; background-color: black; color: white;">
+<body style="text-align:center; font-family:Arial; background:black; color:white;">
 
-<h1 style="color: yellow;">🎮 MERI GAMES WEBSITE 🎮</h1>
-<p>Assalam-o-Alaikum! Yahan Maza Hi Maza Hai!</p>
+<h1 style="color:yellow;">🎮 MERI GAMES WEBSITE 🎮</h1>
+<p>Number Guessing Game Khelo!</p>
 
-<h2 style="color: lightgreen;">1. Number Guessing Game</h2>
-<p>1 se 10 tak number socho, maine 7 socha hai! Kya tumne sahi socha?</p>
-<button style="padding:10px; background:yellow;">Khelo Abhi</button>
+<h2 style="color:lightgreen;">Maine 1 se 10 tak ek number socha hai</h2>
+<p>Andaza Lagao, Konsa Hai?</p>
 
+<input id="num" type="number" placeholder="1 se 10 tak likho" style="padding:10px; font-size:18px;">
 <br><br>
-
-<h2 style="color: pink;">2. Car Game</h2>
-<p>Tez Car Chalao Aur Jeeto!</p>
-<button style="padding:10px; background:pink;">Khelo Abhi</button>
-
+<button onclick="check()" style="padding:12px 25px; background:yellow; font-size:18px;">CHECK KARO</button>
 <br><br>
+<h2 id="result" style="color:cyan;"></h2>
 
-<h2 style="color: cyan;">3. Puzzle Game</h2>
-<p>Dimagh Tez Hai To Puzzle Hal Karo!</p>
-<button style="padding:10px; background:cyan;">Khelo Abhi</button>
+<script>
+var secret = 7;
+function check(){
+  var guess = document.getElementById("num").value;
+  if(guess == secret){
+    document.getElementById("result").innerHTML = "🎉 JEET GAYE! Tumne Sahi Andaza Lagaya!";
+  } else if(guess < secret){
+    document.getElementById("result").innerHTML = "Thora Bara Socho!";
+  } else {
+    document.getElementById("result").innerHTML = "Thora Chota Socho!";
+  }
+}
+</script>
 
-<br><br>
-<p>Roz Nayi Game Ke Liye Website Ko Save Kar Lo!</p>
+<p>Roz Nayi Game Ke Liye Website Save Kar Lo!</p>
 
 </body>
 </html>
